@@ -1,0 +1,45 @@
+id: koboldcpp
+info:
+  name: koboldcpp
+  author: julius-project
+  severity: info
+  description: KoboldCpp local LLM server - easy-to-use AI text-generation software
+    for GGML/GGUF models
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: koboldcpp-0
+  method: GET
+  path:
+  - '{{BaseURL}}/api/extra/version'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"result": "KoboldCpp"'
+  matchers-condition: and
+- name: koboldcpp-1
+  method: GET
+  path:
+  - '{{BaseURL}}/v1/models'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"owned_by": "koboldcpp"'
+  matchers-condition: and

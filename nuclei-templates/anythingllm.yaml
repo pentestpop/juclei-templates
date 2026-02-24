@@ -1,0 +1,45 @@
+id: anythingllm
+info:
+  name: anythingllm
+  author: julius-project
+  severity: info
+  description: AnythingLLM - All-in-one AI application with RAG, agents, and multi-model
+    support
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: anythingllm-0
+  method: GET
+  path:
+  - '{{BaseURL}}/api/setup-complete'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"AnythingLLMOllamaModelPref"'
+  matchers-condition: and
+- name: anythingllm-1
+  method: GET
+  path:
+  - '{{BaseURL}}/api/setup-complete'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"PGVectorTableName":"anythingllm_vectors"'
+  matchers-condition: and

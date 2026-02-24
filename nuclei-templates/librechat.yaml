@@ -1,0 +1,36 @@
+id: librechat
+info:
+  name: librechat
+  author: julius-project
+  severity: info
+  description: LibreChat - Multi-model chat interface with RAG support
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: librechat-0
+  method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - LibreChat
+  matchers-condition: and
+- name: librechat-1
+  method: GET
+  path:
+  - '{{BaseURL}}/api/endpoints'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - '"openAI"'
+  matchers-condition: and

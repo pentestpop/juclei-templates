@@ -1,0 +1,149 @@
+id: openai-compatible
+info:
+  name: openai-compatible
+  author: julius-project
+  severity: info
+  description: Generic OpenAI-compatible API endpoint (fallback detection)
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: openai-compatible-0
+  method: GET
+  path:
+  - '{{BaseURL}}/v1/models'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"object"'
+  - type: word
+    part: body
+    words:
+    - '"data"'
+  matchers-condition: and
+- name: openai-compatible-1
+  method: GET
+  path:
+  - '{{BaseURL}}/v1/models'
+  matchers:
+  - type: status
+    status:
+    - 401
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"error"'
+  matchers-condition: and
+- name: openai-compatible-2
+  method: GET
+  path:
+  - '{{BaseURL}}/v1/models'
+  matchers:
+  - type: status
+    status:
+    - 403
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"error"'
+  matchers-condition: and
+- name: openai-compatible-3
+  method: POST
+  path:
+  - '{{BaseURL}}/v1/chat/completions'
+  headers:
+    Content-Type: application/json
+  body: '{"model":"test","messages":[{"role":"user","content":"test"}]}'
+  matchers:
+  - type: status
+    status:
+    - 401
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"error"'
+  matchers-condition: and
+- name: openai-compatible-4
+  method: POST
+  path:
+  - '{{BaseURL}}/v1/chat/completions'
+  headers:
+    Content-Type: application/json
+  body: '{"model":"test","messages":[{"role":"user","content":"test"}]}'
+  matchers:
+  - type: status
+    status:
+    - 422
+  matchers-condition: and
+- name: openai-compatible-5
+  method: POST
+  path:
+  - '{{BaseURL}}/v1/completions'
+  headers:
+    Content-Type: application/json
+  body: '{"model":"test","prompt":"test"}'
+  matchers:
+  - type: status
+    status:
+    - 401
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"error"'
+  matchers-condition: and
+- name: openai-compatible-6
+  method: POST
+  path:
+  - '{{BaseURL}}/v1/embeddings'
+  headers:
+    Content-Type: application/json
+  body: '{"model":"test","input":"test"}'
+  matchers:
+  - type: status
+    status:
+    - 401
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"error"'
+  matchers-condition: and
+- name: openai-compatible-7
+  method: POST
+  path:
+  - '{{BaseURL}}/v1/embeddings'
+  headers:
+    Content-Type: application/json
+  body: '{"model":"test","input":"test"}'
+  matchers:
+  - type: status
+    status:
+    - 422
+  matchers-condition: and

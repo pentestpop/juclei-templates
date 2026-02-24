@@ -1,0 +1,58 @@
+id: salesforce-einstein
+info:
+  name: salesforce-einstein
+  author: julius-project
+  severity: info
+  description: Salesforce Einstein Messaging API (MIAW)
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: salesforce-einstein-0
+  method: POST
+  path:
+  - '{{BaseURL}}/iamessage/api/v2/authorization/unauthenticated/access-token'
+  headers:
+    Content-Type: application/json
+  body: '{"orgId":"00D000000000062","esDeveloperName":"test","capabilitiesVersion":"63","platform":"Web","context":{"appName":"test","clientVersion":"1.0.0"}}'
+  matchers:
+  - type: status
+    status:
+    - 400
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"message"'
+  - type: word
+    part: body
+    words:
+    - '"errorCode":"INVALID_'
+  matchers-condition: and
+- name: salesforce-einstein-1
+  method: POST
+  path:
+  - '{{BaseURL}}/iamessage/api/v2/authorization/unauthenticated/access-token'
+  headers:
+    Content-Type: application/json
+  body: '{"orgId":"00D000000000062","esDeveloperName":"test","capabilitiesVersion":"63","platform":"Web","context":{"appName":"test","clientVersion":"1.0.0"}}'
+  matchers:
+  - type: status
+    status:
+    - 400
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"message"'
+  - type: word
+    part: body
+    words:
+    - Embedded Service
+  matchers-condition: and

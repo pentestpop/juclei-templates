@@ -1,0 +1,24 @@
+id: text-generation-webui
+info:
+  name: text-generation-webui
+  author: julius-project
+  severity: info
+  description: Oobabooga text-generation-webui - local LLM interface with OpenAI-compatible
+    API
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: text-generation-webui-0
+  method: GET
+  path:
+  - '{{BaseURL}}/openapi.json'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - text-generation-webui/user_data/instruction-templates
+  matchers-condition: and

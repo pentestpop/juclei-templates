@@ -1,0 +1,31 @@
+id: lm-studio
+info:
+  name: lm-studio
+  author: julius-project
+  severity: info
+  description: LM Studio local server
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: lm-studio-0
+  method: GET
+  path:
+  - '{{BaseURL}}/api/v0/models'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"object"'
+  - type: word
+    part: body
+    words:
+    - '"data"'
+  matchers-condition: and

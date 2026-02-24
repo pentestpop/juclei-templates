@@ -1,0 +1,73 @@
+id: openclaw
+info:
+  name: openclaw
+  author: julius-project
+  severity: info
+  description: OpenClaw - AI agent gateway and control plane (formerly Clawdbot/Moltbot)
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: openclaw-0
+  method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - <title>OpenClaw Control</title>
+  - type: word
+    part: body
+    words:
+    - <openclaw-app>
+  - type: word
+    part: body
+    words:
+    - window.__OPENCLAW_CONTROL_UI_BASE_PATH__
+  matchers-condition: and
+- name: openclaw-1
+  method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - <title>Moltbot Control</title>
+  - type: word
+    part: body
+    words:
+    - <moltbot-app>
+  - type: word
+    part: body
+    words:
+    - window.__CLAWDBOT_CONTROL_UI_BASE_PATH__
+  matchers-condition: and
+- name: openclaw-2
+  method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - <title>Clawdbot Control</title>
+  - type: word
+    part: body
+    words:
+    - <clawdbot-app>
+  - type: word
+    part: body
+    words:
+    - window.__CLAWDBOT_CONTROL_UI_BASE_PATH__
+  matchers-condition: and

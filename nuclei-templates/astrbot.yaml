@@ -1,0 +1,45 @@
+id: astrbot
+info:
+  name: astrbot
+  author: julius-project
+  severity: info
+  description: AstrBot - Multi-platform LLM chatbot framework with dashboard and plugin
+    system
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: astrbot-0
+  method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - <title>AstrBot
+  - type: word
+    part: body
+    words:
+    - AstrBot Dashboard
+  matchers-condition: and
+- name: astrbot-1
+  method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - AstrBot Soulter
+  - type: word
+    part: header
+    words:
+    - hypercorn
+  matchers-condition: and

@@ -1,0 +1,28 @@
+id: envoy-ai-gateway
+info:
+  name: envoy-ai-gateway
+  author: julius-project
+  severity: info
+  description: Envoy AI Gateway - unified access to Generative AI services built on
+    Envoy Gateway
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: envoy-ai-gateway-0
+  method: GET
+  path:
+  - '{{BaseURL}}/v1/models'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"owned_by":"Envoy AI Gateway"'
+  matchers-condition: and

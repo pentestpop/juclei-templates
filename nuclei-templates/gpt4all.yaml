@@ -1,0 +1,27 @@
+id: gpt4all
+info:
+  name: gpt4all
+  author: julius-project
+  severity: info
+  description: GPT4All local LLM server - run local models on any device
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: gpt4all-0
+  method: GET
+  path:
+  - '{{BaseURL}}/v1/models'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"owned_by":"humanity"'
+  matchers-condition: and

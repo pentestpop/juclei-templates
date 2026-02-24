@@ -1,0 +1,52 @@
+id: lobehub
+info:
+  name: lobehub
+  author: julius-project
+  severity: info
+  description: LobeHub - Multi-agent AI collaboration platform with chat UI
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: lobehub-0
+  method: GET
+  path:
+  - '{{BaseURL}}/manifest.webmanifest'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/manifest+json
+  - type: word
+    part: body
+    words:
+    - '"id":"lobe-hub"'
+  - type: word
+    part: body
+    words:
+    - '"name":"LobeHub"'
+  - type: word
+    part: body
+    words:
+    - '"short_name":"LobeHub"'
+  matchers-condition: and
+- name: lobehub-1
+  method: GET
+  path:
+  - '{{BaseURL}}/signin'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - LobeHub
+  - type: word
+    part: body
+    words:
+    - /manifest.webmanifest
+  matchers-condition: and

@@ -1,0 +1,44 @@
+id: localai
+info:
+  name: localai
+  author: julius-project
+  severity: info
+  description: LocalAI - local OpenAI compatible API
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: localai-0
+  method: GET
+  path:
+  - '{{BaseURL}}/metrics'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - '# HELP'
+  - type: word
+    part: body
+    words:
+    - '# TYPE'
+  - type: word
+    part: body
+    words:
+    - LocalAI
+  matchers-condition: and
+- name: localai-1
+  method: GET
+  path:
+  - '{{BaseURL}}/metrics'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - localai_
+  matchers-condition: and

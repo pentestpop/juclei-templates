@@ -1,0 +1,52 @@
+id: kong-proxy
+info:
+  name: kong-proxy
+  author: julius-project
+  severity: info
+  description: Kong API Gateway with exposed Admin API
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: kong-proxy-0
+  method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - kong
+  - type: word
+    part: body
+    words:
+    - '"plugins"'
+  - type: word
+    part: body
+    words:
+    - '"services"'
+  matchers-condition: and
+- name: kong-proxy-1
+  method: GET
+  path:
+  - '{{BaseURL}}/status'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - kong
+  - type: word
+    part: body
+    words:
+    - '"server"'
+  - type: word
+    part: body
+    words:
+    - '"database"'
+  matchers-condition: and

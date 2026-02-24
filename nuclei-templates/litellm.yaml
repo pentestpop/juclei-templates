@@ -1,0 +1,61 @@
+id: litellm
+info:
+  name: litellm
+  author: julius-project
+  severity: info
+  description: LiteLLM Proxy - unified API gateway for multiple LLM providers
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: litellm-0
+  method: GET
+  path:
+  - '{{BaseURL}}/health'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"healthy_endpoints"'
+  matchers-condition: and
+- name: litellm-1
+  method: GET
+  path:
+  - '{{BaseURL}}/health'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"litellm_metadata"'
+  matchers-condition: and
+- name: litellm-2
+  method: GET
+  path:
+  - '{{BaseURL}}/health'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"unhealthy_endpoints"'
+  matchers-condition: and

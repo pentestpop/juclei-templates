@@ -1,0 +1,23 @@
+id: sillytavern
+info:
+  name: sillytavern
+  author: julius-project
+  severity: info
+  description: SillyTavern - LLM frontend for roleplay/chat with character cards
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: sillytavern-0
+  method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - SillyTavern
+  matchers-condition: and

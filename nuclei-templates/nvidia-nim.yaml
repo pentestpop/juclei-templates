@@ -1,0 +1,69 @@
+id: nvidia-nim
+info:
+  name: nvidia-nim
+  author: julius-project
+  severity: info
+  description: NVIDIA NIM enterprise containers
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: nvidia-nim-0
+  method: GET
+  path:
+  - '{{BaseURL}}/v1/metadata'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"modelInfo"'
+  matchers-condition: and
+- name: nvidia-nim-1
+  method: GET
+  path:
+  - '{{BaseURL}}/v1/metadata'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"assetInfo"'
+  - type: word
+    part: body
+    words:
+    - '"version"'
+  matchers-condition: and
+- name: nvidia-nim-2
+  method: GET
+  path:
+  - '{{BaseURL}}/v1/health/ready'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"status"'
+  - type: word
+    part: body
+    words:
+    - ready
+  matchers-condition: and

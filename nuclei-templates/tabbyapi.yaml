@@ -1,0 +1,32 @@
+id: tabbyapi
+info:
+  name: tabbyapi
+  author: julius-project
+  severity: info
+  description: TabbyAPI - FastAPI-based LLM server for ExLlama with OpenAI-compatible
+    API
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: tabbyapi-0
+  method: GET
+  path:
+  - '{{BaseURL}}/.well-known/serviceinfo'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"TabbyAPI"'
+  - type: word
+    part: body
+    words:
+    - '"software"'
+  matchers-condition: and

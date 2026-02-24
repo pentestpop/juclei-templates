@@ -1,0 +1,49 @@
+id: ollama
+info:
+  name: ollama
+  author: julius-project
+  severity: info
+  description: Ollama local LLM server
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: ollama-0
+  method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - Ollama is running
+  matchers-condition: and
+- name: ollama-1
+  method: GET
+  path:
+  - '{{BaseURL}}/api/tags'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"models"'
+  - type: word
+    part: body
+    words:
+    - '"family":'
+  - type: word
+    part: body
+    words:
+    - '"family": "koboldcpp"'
+    negative: true
+  matchers-condition: and

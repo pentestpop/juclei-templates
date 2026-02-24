@@ -1,0 +1,49 @@
+id: huggingface-chat-ui
+info:
+  name: huggingface-chat-ui
+  author: julius-project
+  severity: info
+  description: HuggingFace Chat UI - Open source ChatGPT-style interface powering
+    HuggingChat
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: huggingface-chat-ui-0
+  method: GET
+  path:
+  - '{{BaseURL}}/api/v2/public-config'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"PUBLIC_APP_NAME":"ChatUI"'
+  - type: word
+    part: body
+    words:
+    - '"PUBLIC_APP_ASSETS"'
+  matchers-condition: and
+- name: huggingface-chat-ui-1
+  method: GET
+  path:
+  - '{{BaseURL}}/chatui/manifest.json'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"start_url": "/chat"'
+  matchers-condition: and

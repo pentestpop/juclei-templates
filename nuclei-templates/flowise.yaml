@@ -1,0 +1,28 @@
+id: flowise
+info:
+  name: flowise
+  author: julius-project
+  severity: info
+  description: Flowise - Open source low-code platform for building AI agents and
+    LLM workflows visually
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: flowise-0
+  method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - Flowise - Build AI Agents, Visually
+  - type: word
+    part: body
+    words:
+    - FlowiseAI
+  matchers-condition: and

@@ -1,0 +1,49 @@
+id: dify
+info:
+  name: dify
+  author: julius-project
+  severity: info
+  description: Dify - Open-source LLM app development platform with workflow orchestration
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: dify-0
+  method: GET
+  path:
+  - '{{BaseURL}}/apps'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - <title>Dify</title>
+  matchers-condition: and
+- name: dify-1
+  method: GET
+  path:
+  - '{{BaseURL}}/apps'
+  matchers:
+  - type: status
+    status:
+    - 500
+  - type: word
+    part: body
+    words:
+    - <title>Dify</title>
+  matchers-condition: and
+- name: dify-2
+  method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - <title>Dify</title>
+  matchers-condition: and

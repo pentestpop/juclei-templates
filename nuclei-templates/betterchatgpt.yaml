@@ -1,0 +1,23 @@
+id: betterchatgpt
+info:
+  name: betterchatgpt
+  author: julius-project
+  severity: info
+  description: Better ChatGPT - Enhanced ChatGPT UI clone
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: betterchatgpt-0
+  method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - Better ChatGPT
+  matchers-condition: and

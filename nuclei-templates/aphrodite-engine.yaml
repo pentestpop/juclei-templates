@@ -1,0 +1,32 @@
+id: aphrodite-engine
+info:
+  name: aphrodite-engine
+  author: julius-project
+  severity: info
+  description: Aphrodite Engine - Large-scale LLM inference engine with OpenAI-compatible
+    API
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: aphrodite-engine-0
+  method: GET
+  path:
+  - '{{BaseURL}}/.well-known/serviceinfo'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"Aphrodite Engine"'
+  - type: word
+    part: body
+    words:
+    - '"software"'
+  matchers-condition: and

@@ -1,0 +1,61 @@
+id: gradio
+info:
+  name: gradio
+  author: julius-project
+  severity: info
+  description: Gradio ML demo interfaces
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: gradio-0
+  method: GET
+  path:
+  - '{{BaseURL}}/config'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"mode"'
+  - type: word
+    part: body
+    words:
+    - '"components"'
+  matchers-condition: and
+- name: gradio-1
+  method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - gradio-app
+  matchers-condition: and
+- name: gradio-2
+  method: GET
+  path:
+  - '{{BaseURL}}/api/'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"named_endpoints"'
+  matchers-condition: and

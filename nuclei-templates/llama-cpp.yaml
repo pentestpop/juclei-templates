@@ -1,0 +1,40 @@
+id: llama-cpp
+info:
+  name: llama-cpp
+  author: julius-project
+  severity: info
+  description: llama.cpp HTTP server
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: llama-cpp-0
+  method: GET
+  path:
+  - '{{BaseURL}}/v1/models'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"owned_by":"llamacpp"'
+  matchers-condition: and
+- name: llama-cpp-1
+  method: GET
+  path:
+  - '{{BaseURL}}/health'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - llama.cpp
+  matchers-condition: and

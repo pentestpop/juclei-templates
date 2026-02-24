@@ -1,0 +1,28 @@
+id: jan
+info:
+  name: jan
+  author: julius-project
+  severity: info
+  description: Jan AI - local OpenAI-compatible API server for running LLMs on your
+    machine
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: jan-0
+  method: GET
+  path:
+  - '{{BaseURL}}/openapi.json'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"title": "Jan API Server Endpoints"'
+  matchers-condition: and

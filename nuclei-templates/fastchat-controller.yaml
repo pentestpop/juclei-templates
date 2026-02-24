@@ -1,0 +1,35 @@
+id: fastchat-controller
+info:
+  name: fastchat-controller
+  author: julius-project
+  severity: info
+  description: FastChat - open platform for training, serving, and evaluating LLM
+    chatbots (controller component)
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: fastchat-controller-0
+  method: POST
+  path:
+  - '{{BaseURL}}/get_worker_address'
+  headers:
+    Content-Type: application/json
+  body: '{"model":"test"}'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: header
+    words:
+    - uvicorn
+  - type: word
+    part: body
+    words:
+    - '"address"'
+  matchers-condition: and

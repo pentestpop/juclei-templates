@@ -1,0 +1,41 @@
+id: onyx
+info:
+  name: onyx
+  author: julius-project
+  severity: info
+  description: Onyx - Open source AI platform for enterprise search and chat with
+    RAG capabilities
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: onyx-0
+  method: GET
+  path:
+  - '{{BaseURL}}/openapi.json'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"title":"Onyx Backend"'
+  matchers-condition: and
+- name: onyx-1
+  method: GET
+  path:
+  - '{{BaseURL}}/api/docs'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - <title>Onyx Backend - Swagger UI</title>
+  matchers-condition: and

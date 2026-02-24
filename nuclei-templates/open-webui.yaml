@@ -1,0 +1,86 @@
+id: open-webui
+info:
+  name: open-webui
+  author: julius-project
+  severity: info
+  description: Open WebUI - ChatGPT-style interface for LLMs
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: open-webui-0
+  method: GET
+  path:
+  - '{{BaseURL}}/api/config'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"name":"Open WebUI"'
+  matchers-condition: and
+- name: open-webui-1
+  method: GET
+  path:
+  - '{{BaseURL}}/api/config'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"features":'
+  - type: word
+    part: body
+    words:
+    - '"enable_signup"'
+  matchers-condition: and
+- name: open-webui-2
+  method: GET
+  path:
+  - '{{BaseURL}}/api/version'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"version"'
+  - type: word
+    part: body
+    words:
+    - '"deployment_id"'
+  matchers-condition: and
+- name: open-webui-3
+  method: GET
+  path:
+  - '{{BaseURL}}/'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - /static/favicon.png
+  - type: word
+    part: body
+    words:
+    - open-webui
+  matchers-condition: and

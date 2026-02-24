@@ -1,0 +1,53 @@
+id: nextchat
+info:
+  name: nextchat
+  author: julius-project
+  severity: info
+  description: NextChat (ChatGPT Next Web) - Self-hosted ChatGPT-style interface supporting
+    multiple AI providers
+  reference:
+  - https://github.com/projectdiscovery/nuclei-templates
+  tags: tech,llm,fingerprint,julius
+http:
+- name: nextchat-0
+  method: GET
+  path:
+  - '{{BaseURL}}/site.webmanifest'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: body
+    words:
+    - '"name": "NextChat"'
+  - type: word
+    part: body
+    words:
+    - '"short_name": "NextChat"'
+  matchers-condition: and
+- name: nextchat-1
+  method: GET
+  path:
+  - '{{BaseURL}}/api/config'
+  matchers:
+  - type: status
+    status:
+    - 200
+  - type: word
+    part: header
+    words:
+    - application/json
+  - type: word
+    part: body
+    words:
+    - '"needCode"'
+  - type: word
+    part: body
+    words:
+    - '"hideUserApiKey"'
+  - type: word
+    part: body
+    words:
+    - '"disableGPT4"'
+  matchers-condition: and
